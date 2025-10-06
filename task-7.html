@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Interactive Quiz App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="task-7.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-brain"></i> QuizMaster</h1>
+            <p>Challenge yourself with our interactive quiz!</p>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="section active">
+            <div class="start-screen">
+                <h2>Welcome to QuizMaster!</h2>
+                
+                <div class="settings-panel">
+                    <div class="settings-title">
+                        <i class="fas fa-cog"></i>
+                        <h3>Quiz Settings</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category"><i class="fas fa-tag"></i> Select Category</label>
+                        <select id="category">
+                            <option value="all">All Categories</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Math">Math</option>
+                            <option value="General Knowledge">General Knowledge</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Geography">Geography</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="difficulty"><i class="fas fa-signal"></i> Select Difficulty</label>
+                        <select id="difficulty">
+                            <option value="all">All Difficulties</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="startBtn" class="start-btn">
+                    <i class="fas fa-play"></i> Start Quiz
+                </button>
+                <div id="questionCount" class="question-count"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="section">
+            <div class="quiz-header">
+                <div>
+                    <h3 id="questionNum">Question 1 of 10</h3>
+                    <div id="categoryInfo" class="category-info"></div>
+                </div>
+                <div id="currentScore" class="score">Score: 0/10</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Progress</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div id="questionText" class="question"></div>
+            
+            <ul id="options" class="options"></ul>
+            
+            <button id="nextBtn" class="next-btn" disabled>
+                <i class="fas fa-arrow-right"></i> Next Question
+            </button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="section">
+            <div class="results">
+                <div class="trophy">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                
+                <h2>Quiz Completed!</h2>
+                <div id="finalScore" class="score-display"></div>
+                <div id="feedback" class="feedback"></div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <div id="correctCount" class="stat-value"></div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat">
+                        <div id="incorrectCount" class="stat-value incorrect"></div>
+                        <div class="stat-label">Incorrect Answers</div>
+                    </div>
+                </div>
+                
+                <button id="retryBtn" class="retry-btn">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            </div>
+        </div>
+    </div>
+<script src="task-7.js"></script>
+</body>
+</html>
